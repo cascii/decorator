@@ -32,3 +32,8 @@ yew_icons = { version = "0.8.0", features = [
 
 [workspace]
 members = ["src-tauri"]
+exclude = ["vendor/glib"]
+
+# GTK3 needs glib 0.18; this source backports RUSTSEC-2024-0429.
+[patch.crates-io]
+glib = { path = "vendor/glib" }

@@ -31,3 +31,8 @@ cargo tauri dev
 
 - Add app icons to `src-tauri/icons/` directory (32x32, 128x128, 256x256, 512x512 PNG files)
 - The app runs on `http://localhost:1420` in development mode
+
+
+## Dependency security maintenance
+
+The application workspace now commits `Cargo.lock` so desktop and WebAssembly builds use the reviewed dependency versions. The GTK3 dependency requires glib 0.18; `vendor/glib` contains the upstream `VariantStrIter` security backport documented in `vendor/glib/SECURITY-PATCH.md`. Retain that patch until the GTK dependency can use an upstream fixed glib release. The lockfile also retains the Yew-compatible `implicit-clone` 0.4.8 release.

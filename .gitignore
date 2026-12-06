@@ -42,4 +42,3 @@ src-tauri/Cargo.lock
 
 /dist/
 /target/
-/Cargo.lock
